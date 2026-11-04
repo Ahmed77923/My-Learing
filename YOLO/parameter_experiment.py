@@ -1,6 +1,6 @@
-import cv2
-import time
 import pandas as pd
+import time
+import cv2
 from ultralytics import YOLO
 
 # Load pretrained YOLO model
@@ -78,7 +78,7 @@ start = time.perf_counter()
 
 results = model.predict(
     source=frame,
-    conf=0.25,
+    conf=0.1,
     iou=0.45,
     imgsz=640,
     verbose=False
@@ -89,3 +89,25 @@ elapsed = time.perf_counter() - start
 fps = 1 / elapsed if elapsed > 0 else 0
 
 print(f"Inference FPS: {fps:.2f}")
+
+
+
+try:
+    while cap.isOpened():
+        ret, frame = cap.read()
+
+        if not ret:
+            break
+
+        # YOLO inference here
+
+        if cv2.waitKey(1) & 0xFF == ord("q"):
+            break
+
+finally:
+    cap.release()
+    cv2.destroyAllWindows()
+    
+    
+    
+    

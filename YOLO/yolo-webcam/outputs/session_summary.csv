@@ -1,0 +1,2 @@
+session_start,session_end,duration_seconds,total_frames,total_detections,avg_inference_time_ms,avg_inference_fps,max_inference_fps,min_inference_fps,model,confidence,iou_threshold,image_size
+2026-11-04T17:43:42.277828,2026-11-04T17:44:42.578388,60.30056,1514,2490,34.10335735930459,34.948267823653495,50.043613008390594,0.5716041607141344,yolo26n.pt,0.2,0.45,416
