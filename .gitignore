@@ -48,3 +48,9 @@ ResNet18/data/
 ResNet18/artifacts/
 
 loans.csv
+
+
+
+
+yolo11n.pt
+yolo26n.pt
