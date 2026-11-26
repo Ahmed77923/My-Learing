@@ -4,7 +4,7 @@ This repository is my personal learning space. I use it to write down what I lea
 
 It now has two parts, kept deliberately separate:
 
-1. **My original work** — `CI/`, `Deep Learning/`, `fast/`, `mlflow/`, `ResNet18/`, `Sourse/`, `SQL/`, `YOLO/`, and the two pretrained weight files (`yolo11n.pt`, `yolo26n.pt`) at the root. This is the actual code, notebooks, and trained models I've built. Nothing about this part changed when the documentation system below was added — a short `README.md` was added inside a few folders that didn't have one, but no original file was moved, renamed, or rewritten.
+1. **My original work** — `CI/`, `Deep Learning/`, `fast/`, `mlflow/`, `ResNet18/`, `Sourse/`, `SQL/`, `YOLO/`, and the two pretrained weight files (`yolo11n.pt`, `yolo26n.pt`) at the root. This is the actual code, notebooks, and trained models I've built. No original file was moved, renamed, or had its existing content rewritten when the documentation system below was added — but this part did pick up a few additions on top: a `README.md` in any folder that didn't have one, one extra CI job appended to `CI/CD/ci.yaml` (a smoke test that executes a sample of the new notebooks, on top of the original pytest job), and a full `docs.md` curriculum added inside `SQL/` itself — grounded directly in its original `sql.sql`/`asssiment.sql` queries — since SQL is foundational enough to belong in the roadmap from day one.
 2. **A full learning/documentation system** — every other top-level folder. It teaches the concepts behind my own work above, in order, and extends into subjects I haven't started yet (NLP, LLMs, RAG, AI Agents, Generative AI, Time Series, Recommender Systems, Data Engineering, Linux, Docker, and more), connecting all of it back to what I've actually built wherever a real connection exists.
 
 Every subject folder in part 2 now follows the same pattern: a `docs.md` that teaches the theory (linking the numbered `.md` files) and links every practical notebook that lives *inside that same folder* — real, executed `.ipynb` files with actual code, not just notes. There's no separate central notebook folder for these; [`Notebooks/README.md`](./Notebooks/README.md) only indexes the original-work notebooks in part 1.
@@ -33,8 +33,8 @@ Every subject folder in part 2 now follows the same pattern: a `docs.md` that te
 - `fast/` — a FastAPI inventory CRUD project, with tests
 - `ResNet18/` — ResNet18 built from scratch, fine-tuned, trained, and deployed
 - `YOLO/` — YOLO object detection experiments and a real applied project plan
-- `SQL/` — SQL exercises and assignments
-- `CI/` — GitHub Actions CI/CD workflows
+- `SQL/` — original `sql.sql`/`asssiment.sql` queries, now also wrapped in a full `docs.md` curriculum (01–05, notebooks, project) grounded in those same queries
+- `CI/` — GitHub Actions CI/CD workflows, plus an added notebook smoke-test job
 
 **The learning system** (see [`00_Roadmap/README.md`](./00_Roadmap/README.md) for the full map):
 `00_Roadmap/`, `Python/`, `Mathematics-Statistics/`, `Linux/`, `Docker/`, `Data-Analysis/`, `Data-Engineering/`, `Machine-Learning/`, `NLP/`, `Computer-Vision/`, `LLMs/`, `RAG/`, `AI-Agents/`, `Generative-AI/`, `Time-Series/`, `Recommender-Systems/`, `MLOps/`, `FastAPI/`, `Software-Engineering/`, `Projects/`, `Exercises/`, `Notebooks/`, `Resources/`.
