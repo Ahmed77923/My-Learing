@@ -54,3 +54,37 @@ jobs:
       - name: Test
         run: |
           python -m pytest -v
+
+  # This job runs a small, dependency-light SAMPLE of the practical notebooks added across the
+  # subject folders, to catch regressions on every push/PR. It deliberately installs its own
+  # packages directly (not from a requirements.txt — there is no root requirements.txt in this
+  # repo by design, see Exercises/mlflow.md exercise 3) and deliberately skips torch/opencv/nltk/
+  # statsmodels-based notebooks, since those are too slow/heavy to install and train on a shared
+  # CI runner. This is a smoke test for the fast majority of notebooks, not full coverage.
+  notebooks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # Install only what the sampled notebooks below actually need
+      - name: Install notebook dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy pandas matplotlib scikit-learn scipy jupyter nbconvert nbformat
+
+      # Execute a representative, dependency-light sample — fails the job if any of them errors
+      - name: Execute sample notebooks
+        run: |
+          jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=120 \
+            --output-dir=/tmp/ci-notebook-check \
+            "Python/python_fundamentals.ipynb" \
+            "Mathematics-Statistics/linear_algebra.ipynb" \
+            "SQL/sql_fundamentals.ipynb" \
+            "Machine-Learning/preprocessing.ipynb"

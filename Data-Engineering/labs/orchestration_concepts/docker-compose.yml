@@ -1,0 +1,32 @@
+version: "3.8"
+
+# Minimal single-node Kafka + Zookeeper stack, for learning the orchestration
+# concepts described in ../../03-orchestration-spark-and-kafka.md.
+#
+# NOT executed in this session — `confluentinc/cp-zookeeper` and
+# `confluentinc/cp-kafka` are multi-hundred-MB images that would need to be
+# pulled from the internet. Run it yourself with `docker compose up -d` when
+# you have the bandwidth, then follow README.md to verify it.
+
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.0
+    container_name: de_lab_zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+
+  kafka:
+    image: confluentinc/cp-kafka:7.6.0
+    container_name: de_lab_kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
